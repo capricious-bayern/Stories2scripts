@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Novel2Script AI - 我的项目</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237e5700'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20' font-family='serif' fill='%23ffdeac'%3E剧%3C/text%3E%3C/svg%3E"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary": "#5e5e5b","tertiary": "#3f6833","on-secondary-container": "#63635f",
+            "on-error-container": "#93000a","on-background": "#1c1b1b","primary-container": "#d9a036",
+            "on-secondary": "#ffffff","on-error": "#ffffff","background": "#fcf9f8",
+            "on-primary-fixed-variant": "#5f4100","secondary-fixed-dim": "#c8c6c2",
+            "on-tertiary-fixed": "#022100","surface-variant": "#e5e2e1","surface-container": "#f0eded",
+            "secondary-fixed": "#e4e2dd","tertiary-fixed-dim": "#a4d393","on-primary": "#ffffff",
+            "outline": "#827564","on-primary-container": "#553900","error": "#ba1a1a",
+            "on-tertiary": "#ffffff","primary-fixed-dim": "#f9bc50","surface-container-low": "#f6f3f2",
+            "tertiary-fixed": "#c0f0ad","surface": "#fcf9f8","surface-container-highest": "#e5e2e1",
+            "surface-tint": "#7e5700","on-secondary-fixed-variant": "#474744",
+            "surface-container-high": "#eae7e7","inverse-primary": "#f9bc50",
+            "on-surface-variant": "#504536","outline-variant": "#d4c4b0",
+            "inverse-on-surface": "#f3f0ef","primary-fixed": "#ffdeac","secondary-container": "#e1dfdb",
+            "surface-bright": "#fcf9f8","surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#204716","primary": "#7e5700","on-primary-fixed": "#281900",
+            "on-tertiary-fixed-variant": "#28501e","surface-dim": "#dcd9d9","on-surface": "#1c1b1b",
+            "error-container": "#ffdad6","tertiary-container": "#89b678","on-secondary-fixed": "#1b1c19",
+            "inverse-surface": "#313030"
+          },
+          "borderRadius": {"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},
+          "spacing": {"gutter":"24px","margin-desktop":"64px","unit":"8px","margin-mobile":"20px","section-gap":"80px","container-max-width":"1280px"},
+          "fontFamily": {
+            "headline-md":["Literata"],"headline-lg":["Literata"],"body-md":["Hanken Grotesk"],
+            "display-lg":["Literata"],"headline-lg-mobile":["Literata"],"script-mono":["Courier Prime"],
+            "label-md":["Hanken Grotesk"],"body-lg":["Hanken Grotesk"]
+          },
+          "fontSize": {
+            "headline-md":["24px",{"lineHeight":"32px","fontWeight":"500"}],
+            "headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}],
+            "body-md":["16px",{"lineHeight":"26px","fontWeight":"400"}],
+            "display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"700"}],
+            "headline-lg-mobile":["28px",{"lineHeight":"36px","fontWeight":"600"}],
+            "script-mono":["16px",{"lineHeight":"24px","fontWeight":"400"}],
+            "label-md":["14px",{"lineHeight":"20px","letterSpacing":"0.05em","fontWeight":"600"}],
+            "body-lg":["18px",{"lineHeight":"30px","fontWeight":"400"}]
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .glass-card { @apply bg-surface/80 backdrop-blur-sm border border-outline-variant shadow-[0px_4px_20px_rgba(0,0,0,0.04)] rounded-xl; }
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+      .icon-fill { font-variation-settings: 'FILL' 1; }
+    }
+    body { @apply bg-background text-on-background font-body-md; }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex">
+
+<!-- 侧边导航 -->
+<aside class="hidden md:flex h-screen w-64 flex-col border-r border-outline-variant bg-surface fixed left-0 top-0 overflow-y-auto z-40">
+  <div class="p-6 border-b border-outline-variant">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline-md font-bold">剧</div>
+      <div><h1 class="font-headline-md text-headline-md font-bold text-primary">Novel2Script AI</h1><p class="font-label-md text-label-md text-on-surface-variant">专业剧本创作</p></div>
+    </div>
+    <button onclick="showNewProjectModal()" class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary py-3 px-4 rounded-full hover:bg-primary/90 transition-colors font-label-md text-label-md">
+      <span class="material-symbols-outlined icon-fill">add</span>新建项目
+    </button>
+  </div>
+  <nav class="flex-1 py-6 px-4 space-y-1">
+    <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary font-bold border-r-4 border-primary bg-primary-container/10" href="/"><span class="material-symbols-outlined icon-fill">folder_copy</span><span class="font-label-md text-label-md">我的项目</span></a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">psychology</span><span class="font-label-md text-label-md">AI 分析</span></a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="/workspace.html"><span class="material-symbols-outlined">movie_edit</span><span class="font-label-md text-label-md">剧本工作台</span></a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">palette</span><span class="font-label-md text-label-md">视觉设定</span></a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">settings</span><span class="font-label-md text-label-md">设置</span></a>
+  </nav>
+  <div class="p-4 border-t border-outline-variant space-y-1">
+    <a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="/schema.html"><span class="material-symbols-outlined">schema</span><span class="font-label-md text-label-md">YAML 模板</span></a>
+    <a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="/health"><span class="material-symbols-outlined">help</span><span class="font-label-md text-label-md">帮助</span></a>
+  </div>
+</aside>
+
+<!-- 主内容 -->
+<main class="flex-1 ml-0 md:ml-64 w-full min-h-screen pb-20 md:pb-0">
+  <!-- 顶部导航 -->
+  <header class="w-full h-16 sticky top-0 z-50 bg-surface/90 backdrop-blur-md shadow-sm hidden md:flex justify-between items-center px-gutter border-b border-outline-variant">
+    <div class="flex-1 flex items-center gap-6">
+      <nav class="hidden lg:flex gap-6">
+        <a class="text-primary border-b-2 border-primary font-semibold pb-1 font-label-md text-label-md opacity-80" href="/">主页</a>
+        <a class="text-secondary hover:text-primary transition-all font-label-md text-label-md" href="#">AI 分析</a>
+        <a class="text-secondary hover:text-primary transition-all font-label-md text-label-md" href="/workspace.html">剧本编辑</a>
+        <a class="text-secondary hover:text-primary transition-all font-label-md text-label-md" href="#">视觉工具</a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="relative hidden sm:block">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+        <input id="searchInput" class="pl-10 pr-4 py-2 bg-surface-container rounded-full border-none focus:ring-1 focus:ring-primary text-sm w-64 placeholder:text-on-surface-variant" placeholder="搜索项目…" type="text"/>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="p-2 text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+        <button class="p-2 text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined">history</span></button>
+        <button id="syncBtn" class="p-2 text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined">cloud_done</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 页面内容 -->
+  <div class="p-gutter md:p-margin-desktop max-w-container-max-width mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <h2 class="font-display-lg text-display-lg text-on-background mb-2">我的项目</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant">继续你的创作之旅，或开始一个新故事。</p>
+      </div>
+      <div class="flex gap-4">
+        <button class="px-6 py-2 border border-outline text-on-surface-variant rounded-full font-label-md text-label-md hover:bg-surface-container transition-colors">按最近排序</button>
+      </div>
+    </div>
+
+    <!-- 项目网格 -->
+    <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-section-gap">
+      <div class="glass-card p-6 animate-pulse h-48"></div>
+      <div class="glass-card p-6 animate-pulse h-48"></div>
+      <div class="border-2 border-dashed border-outline-variant rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container-low transition-colors min-h-[300px]" onclick="showNewProjectModal()">
+        <div class="w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center mb-4"><span class="material-symbols-outlined text-primary text-3xl">add_circle</span></div>
+        <h3 class="font-headline-md text-headline-md text-on-background mb-2">开始新故事</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-[200px]">导入小说或从头开始创作。</p>
+      </div>
+    </div>
+
+    <!-- 精选示例 -->
+    <div class="mb-section-gap">
+      <div class="flex items-center gap-4 mb-8">
+        <h2 class="font-headline-lg text-headline-lg text-on-background">精选示例</h2>
+        <div class="h-px flex-1 bg-outline-variant/50"></div>
+      </div>
+      <div id="exampleGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card p-6 animate-pulse h-64"></div>
+        <div class="glass-card p-6 animate-pulse h-64"></div>
+        <div class="glass-card p-6 animate-pulse h-64"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 移动端底部导航 -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant flex justify-around items-center h-16 z-50 px-2">
+  <a class="flex flex-col items-center justify-center w-full h-full text-primary" href="/"><div class="px-4 py-1 rounded-full bg-primary-container/20 mb-1"><span class="material-symbols-outlined icon-fill">folder_copy</span></div><span class="font-label-md text-[10px] font-bold">项目</span></a>
+  <a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="#"><span class="material-symbols-outlined mb-1">psychology</span><span class="font-label-md text-[10px]">分析</span></a>
+  <a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="/workspace.html"><span class="material-symbols-outlined mb-1">movie_edit</span><span class="font-label-md text-[10px]">工作台</span></a>
+  <a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="#"><span class="material-symbols-outlined mb-1">settings</span><span class="font-label-md text-[10px]">设置</span></a>
+</nav>
+<!-- 移动端顶部栏 -->
+<header class="md:hidden fixed top-0 left-0 right-0 h-14 bg-surface/90 backdrop-blur-md border-b border-outline-variant z-50 flex items-center justify-between px-4">
+  <h1 class="font-headline-md text-headline-lg-mobile font-bold text-primary">Novel2Script AI</h1>
+</header>
+
+<!-- 新建项目弹窗 -->
+<div id="newProjectModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+  <div class="bg-surface rounded-2xl w-full max-w-2xl shadow-2xl max-h-[90vh] flex flex-col">
+    <div class="px-6 pt-6 pb-4 border-b border-outline-variant flex-shrink-0">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-headline-md text-headline-md">新建改编项目</h2>
+        <button onclick="closeNewProjectModal()" class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="flex items-center gap-2">
+        <div id="step1Dot" class="flex items-center gap-2 font-label-md text-[13px] text-primary font-bold"><span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-[11px]">1</span>基础信息</div>
+        <div class="h-px flex-1 bg-outline-variant"></div>
+        <div id="step2Dot" class="flex items-center gap-2 font-label-md text-[13px] text-on-surface-variant"><span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center text-[11px]">2</span>输入小说</div>
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto">
+      <!-- 步骤 1 -->
+      <div id="step1" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="md:col-span-2"><label class="block text-sm font-label-md mb-1 font-semibold">项目名称 <span class="text-error">*</span></label><input id="np_name" class="w-full border border-outline rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none" placeholder="如：聊斋志异·画皮 电影版"/></div>
+          <div><label class="block text-sm font-label-md mb-1 font-semibold">原作名</label><input id="np_source" class="w-full border border-outline rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none" placeholder="原著标题"/></div>
+          <div><label class="block text-sm font-label-md mb-1 font-semibold">改编类型 <span class="text-error">*</span></label>
+            <select id="np_type" class="w-full border border-outline rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none bg-surface">
+              <option value="movie">电影</option><option value="series">剧集</option><option value="short_drama">短剧</option><option value="stage">舞台剧</option>
+            </select>
+          </div>
+          <div class="md:col-span-2"><label class="block text-sm font-label-md mb-1 font-semibold">语气风格</label><input id="np_tone" class="w-full border border-outline rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-primary outline-none" placeholder="如：悬疑、古装、浪漫、快节奏…"/></div>
+        </div>
+      </div>
+      <!-- 步骤 2 -->
+      <div id="step2" class="hidden p-6 space-y-4">
+        <p class="font-body-md text-on-surface-variant text-sm">粘贴小说正文，或上传 .txt / .md 文件。系统会自动识别章节结构（需要至少 3 章）。</p>
+        <div class="flex gap-2">
+          <button id="tabPaste" onclick="switchInputTab('paste')" class="px-4 py-2 rounded-full font-label-md text-[13px] bg-primary text-on-primary">粘贴文本</button>
+          <button id="tabUpload" onclick="switchInputTab('upload')" class="px-4 py-2 rounded-full font-label-md text-[13px] border border-outline text-on-surface-variant hover:bg-surface-container">上传文件</button>
+        </div>
+        <div id="pastePanel">
+          <textarea id="np_text" class="w-full border border-outline rounded-lg px-3 py-2 text-sm font-script-mono h-48 focus:ring-1 focus:ring-primary outline-none resize-none" placeholder="把小说正文粘贴到这里…
+
+支持章节格式：第一章 xxx、Chapter 1、序章 等"></textarea>
+          <div id="pasteStats" class="text-[12px] text-on-surface-variant mt-1"></div>
+        </div>
+        <div id="uploadPanel" class="hidden">
+          <label class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container-low transition-colors">
+            <span class="material-symbols-outlined text-[36px] text-outline mb-2">upload_file</span>
+            <span class="font-body-md text-on-surface-variant text-sm">点击选择文件，或将文件拖到此处</span>
+            <span class="text-[12px] text-on-surface-variant/60 mt-1">支持 .txt .md，最大 10MB</span>
+            <input type="file" id="np_file" accept=".txt,.md" class="hidden" onchange="handleFileSelect(this)"/>
+          </label>
+          <div id="fileInfo" class="hidden mt-3 p-3 bg-surface-container rounded-lg flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary">description</span>
+            <div class="flex-1 min-w-0"><div id="fileName" class="font-semibold text-sm truncate"></div><div id="fileSize" class="text-[12px] text-on-surface-variant"></div></div>
+            <button onclick="clearFile()" class="text-on-surface-variant hover:text-error"><span class="material-symbols-outlined text-[18px]">close</span></button>
+          </div>
+        </div>
+        <div id="parsePreview" class="hidden">
+          <div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-tertiary text-[16px]">format_list_numbered</span><span class="font-label-md text-[13px] font-semibold text-tertiary" id="parseCount"></span></div>
+          <div id="chapterList" class="space-y-1 max-h-40 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+    <div class="px-6 py-4 border-t border-outline-variant flex-shrink-0 flex items-center justify-between">
+      <div id="npError" class="text-error text-sm font-body-md"></div>
+      <div class="flex gap-3 ml-auto">
+        <button onclick="closeNewProjectModal()" class="px-4 py-2 border border-outline rounded-full font-label-md text-label-md hover:bg-surface-variant">取消</button>
+        <button id="npNextBtn" onclick="npNext()" class="px-6 py-2 bg-primary text-on-primary rounded-full font-label-md text-label-md hover:bg-surface-tint flex items-center gap-2">
+          下一步<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 删除确认弹窗 -->
+<div id="deleteModal" class="hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+  <div class="bg-surface rounded-xl p-6 w-full max-w-sm shadow-xl">
+    <h2 class="font-headline-md text-headline-md mb-2">删除项目</h2>
+    <p class="font-body-md text-body-md text-on-surface-variant mb-1">确定要删除以下项目吗？</p>
+    <p class="font-body-md text-body-md font-semibold mb-4" id="deleteProjectName"></p>
+    <p class="font-body-md text-sm text-error mb-6">此操作不可恢复，项目下的所有章节、剧本和分析结果都将被永久删除。</p>
+    <div class="flex gap-3 justify-end">
+      <button onclick="closeDeleteModal()" class="px-4 py-2 border border-outline rounded-full font-label-md text-label-md hover:bg-surface-variant">取消</button>
+      <button onclick="doDeleteProject()" class="px-4 py-2 bg-error text-on-error rounded-full font-label-md text-label-md hover:opacity-90">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STAGE_LABELS = {
+  draft:'草稿', input_ready:'章节就绪', analyzed:'分析完成',
+  analysis_confirmed:'分析已确认', script_ready:'剧本已生成',
+  yaml_validated:'YAML 已校验', visual_bible_ready:'视觉设定就绪',
+  visual_prompts_ready:'Prompt 已生成', exported:'已导出'
+};
+const ADAPT_LABELS = {movie:'电影', series:'剧集', short_drama:'短剧', stage:'舞台剧'};
+
+// ── 加载项目 ──────────────────────────────────────────────────
+async function loadProjects(){
+  try{
+    const r = await fetch('/api/projects?include_examples=false');
+    const j = await r.json();
+    const grid = document.getElementById('projectGrid');
+    const items = j.data?.items || [];
+    let html = items.map(p=>`
+      <div class="glass-card p-6 flex flex-col group cursor-pointer hover:-translate-y-1 transition-transform duration-300 relative" onclick="location.href='/workspace.html?project=${p.id}'">
+        <div class="flex justify-between items-start mb-4">
+          <div class="px-3 py-1 bg-primary-container/30 text-primary rounded-full font-label-md text-xs">${ADAPT_LABELS[p.adaptation_type]||p.adaptation_type}</div>
+          <div class="relative">
+            <button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded hover:bg-surface-container-high" onclick="event.stopPropagation();toggleMenu('menu-${p.id}')">
+              <span class="material-symbols-outlined text-[20px]">more_vert</span>
+            </button>
+            <div id="menu-${p.id}" class="hidden absolute right-0 top-8 z-50 bg-surface border border-outline-variant rounded-lg shadow-lg w-36 py-1">
+              <button class="w-full text-left px-4 py-2 text-sm font-body-md hover:bg-surface-container-high flex items-center gap-2" onclick="event.stopPropagation();closeAllMenus();location.href='/workspace.html?project=${p.id}'"><span class="material-symbols-outlined text-[16px]">open_in_new</span>打开</button>
+              <div class="border-t border-outline-variant/50 my-1"></div>
+              <button class="w-full text-left px-4 py-2 text-sm font-body-md hover:bg-error-container/30 text-error flex items-center gap-2" onclick="event.stopPropagation();confirmDelete('${p.id}','${p.name.replace(/'/g,"\\'")}')"><span class="material-symbols-outlined text-[16px]">delete</span>删除</button>
+            </div>
+          </div>
+        </div>
+        <h3 class="font-headline-lg text-headline-md mb-2 text-on-background line-clamp-1">${p.name}</h3>
+        <div class="border-t border-outline-variant/50 pt-4 mt-auto">
+          <div class="flex justify-between items-center mb-2">
+            <span class="font-label-md text-label-md text-on-surface-variant text-sm">状态：${STAGE_LABELS[p.stage]||p.stage}</span>
+            <span class="font-label-md text-label-md text-on-surface-variant text-xs">${p.stage_progress}%</span>
+          </div>
+          <div class="w-full bg-surface-container-high rounded-full h-1.5"><div class="bg-primary h-1.5 rounded-full" style="width:${p.stage_progress}%"></div></div>
+          <div class="mt-4 flex items-center text-xs text-secondary"><span class="material-symbols-outlined text-[16px] mr-1">update</span>${new Date(p.updated_at).toLocaleDateString('zh-CN')} 更新</div>
+        </div>
+      </div>`).join('');
+    html += `<div class="border-2 border-dashed border-outline-variant rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container-low transition-colors min-h-[300px]" onclick="showNewProjectModal()">
+      <div class="w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center mb-4"><span class="material-symbols-outlined text-primary text-3xl">add_circle</span></div>
+      <h3 class="font-headline-md text-headline-md text-on-background mb-2">开始新故事</h3>
+      <p class="font-body-md text-body-md text-on-surface-variant max-w-[200px]">导入小说或从头开始创作。</p></div>`;
+    grid.innerHTML = html;
+  }catch(e){console.error(e);}
+}
+
+// ── 加载示例 ──────────────────────────────────────────────────
+async function loadExamples(){
+  const grid = document.getElementById('exampleGrid');
+  const exCards = [
+    {title:'长安十二时辰',genre:'悬疑 / 历史 / 动作',img:'https://lh3.googleusercontent.com/aida-public/AB6AXuCUrXBgDyXUtFDjFu6vBcOx9bugTG5o2MCO8IQwadS38epk9ZpTBwUUxMIeTQEvyQJMXBlG_WU4kfWRadfA0N61_8sjatShNVEhi9CGzhp9n_RNGIV_yGC2isrcfwAYVszBbSWngveBKULD1PXnUAE6NHlKWkc4sVGx5mMWexP54Q62vMTJ3WmsPv5fRj3PBco3A1l1PLsY0r6iAXSseHNn1EWREoVrcD8I1skHsPiFy_9Ci0LHJGZzwwLMcNVEql1nI-5MNPqWqati'},
+    {title:'三体',genre:'硬科幻 / 史诗 / 悬疑',img:'https://lh3.googleusercontent.com/aida-public/AB6AXuDv7JlXoAjTsp18Q8fMy1o1fOU87daCsaP6CWc2u59D2dGf0Sd_gQPdXHz8BS4HYr-GrdfbqGHHSUwSpwtBBq02ZdpwG0yqGOH36WwXlptvxpeR169oUN8YkbrouH4Jwz9XY7lLllp16jDo6W9BF_IcIvx8FmYTtmO8iBfgzn1g57JxD8c0apqFKwydz2WcyCrVrWWdLI9FvnF_k8564tS_7hiAy6JjgYsMk9KBJaSQUDINXPdzw-z4zR4yXpeLTdqBn1LSuDZEEHXh'},
+    {title:'沉默的山谷',genre:'剧情 / 悬疑 / 文学',img:'https://lh3.googleusercontent.com/aida-public/AB6AXuAENabupECjtd1d9pAdp90dD8b6uavXPTK6XsEY9vT4VUfe3jG8J2hRgkvGwjuEqqu8pL6sHdTTcL65Etc6QmoBhS-zESViARhmVcqQ-6xfugCgQNRZzXxyS888QLOqGnhucLCnUV9NbAsyv583MRzVwstw1_dCJvK2wNvGoZVm-tsOUvU5wxKkm09rOHSeI0hRcBaYjxYrv3Uq3ChB2ql4a7CaqXXRXj32l6MDqBiddJwYndAoH9we4VoJJkTNZ4YrL7o6AgzyLlD-'},
+  ];
+  grid.innerHTML = exCards.map(c=>`
+    <div class="relative h-64 rounded-xl overflow-hidden group cursor-pointer shadow-sm">
+      <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image:url('${c.img}')"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-6">
+        <div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-white text-sm">auto_awesome</span><span class="text-white/80 font-label-md text-xs uppercase tracking-wider">示例</span></div>
+        <h3 class="font-headline-md text-headline-md text-white mb-1">${c.title}</h3>
+        <p class="text-white/70 font-body-md text-sm">${c.genre}</p>
+      </div>
+    </div>`).join('');
+}
+
+// ── 菜单 & 删除 ───────────────────────────────────────────────
+function toggleMenu(id){ closeAllMenus(); const m=document.getElementById(id); if(m) m.classList.toggle('hidden'); }
+function closeAllMenus(){ document.querySelectorAll('[id^="menu-"]').forEach(m=>m.classList.add('hidden')); }
+document.addEventListener('click', closeAllMenus);
+
+let _pendingDeleteId = null;
+function confirmDelete(id, name){ closeAllMenus(); _pendingDeleteId=id; document.getElementById('deleteProjectName').textContent=name; document.getElementById('deleteModal').classList.remove('hidden'); }
+function closeDeleteModal(){ _pendingDeleteId=null; document.getElementById('deleteModal').classList.add('hidden'); }
+async function doDeleteProject(){ if(!_pendingDeleteId)return; await fetch('/api/projects/'+_pendingDeleteId,{method:'DELETE'}); closeDeleteModal(); loadProjects(); }
+
+// ── 新建项目弹窗 ──────────────────────────────────────────────
+let _npStep=1, _npProjectId=null, _uploadedFile=null;
+
+function showNewProjectModal(){
+  _npStep=1; _npProjectId=null; _uploadedFile=null;
+  document.getElementById('step1').classList.remove('hidden');
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('npNextBtn').innerHTML='下一步<span class="material-symbols-outlined text-[16px]">arrow_forward</span>';
+  document.getElementById('step1Dot').className='flex items-center gap-2 font-label-md text-[13px] text-primary font-bold';
+  document.getElementById('step1Dot').querySelector('span').className='w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-[11px]';
+  document.getElementById('step2Dot').className='flex items-center gap-2 font-label-md text-[13px] text-on-surface-variant';
+  document.getElementById('step2Dot').querySelector('span').className='w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center text-[11px]';
+  document.getElementById('npError').textContent='';
+  ['np_name','np_source','np_tone','np_text'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pasteStats').textContent='';
+  document.getElementById('parsePreview').classList.add('hidden');
+  document.getElementById('fileInfo').classList.add('hidden');
+  switchInputTab('paste');
+  document.getElementById('newProjectModal').classList.remove('hidden');
+  setTimeout(()=>document.getElementById('np_name').focus(),100);
+}
+
+function closeNewProjectModal(){ document.getElementById('newProjectModal').classList.add('hidden'); }
+
+function switchInputTab(tab){
+  const p=tab==='paste';
+  document.getElementById('pastePanel').classList.toggle('hidden',!p);
+  document.getElementById('uploadPanel').classList.toggle('hidden',p);
+  document.getElementById('tabPaste').className=p?'px-4 py-2 rounded-full font-label-md text-[13px] bg-primary text-on-primary':'px-4 py-2 rounded-full font-label-md text-[13px] border border-outline text-on-surface-variant hover:bg-surface-container';
+  document.getElementById('tabUpload').className=!p?'px-4 py-2 rounded-full font-label-md text-[13px] bg-primary text-on-primary':'px-4 py-2 rounded-full font-label-md text-[13px] border border-outline text-on-surface-variant hover:bg-surface-container';
+}
+
+function handleFileSelect(input){ const f=input.files[0]; if(!f)return; _uploadedFile=f; document.getElementById('fileName').textContent=f.name; document.getElementById('fileSize').textContent=(f.size/1024).toFixed(1)+' KB'; document.getElementById('fileInfo').classList.remove('hidden'); }
+function clearFile(){ _uploadedFile=null; document.getElementById('np_file').value=''; document.getElementById('fileInfo').classList.add('hidden'); }
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const ta=document.getElementById('np_text');
+  if(ta) ta.addEventListener('input',()=>{ const wc=ta.value.replace(/\s/g,'').length; document.getElementById('pasteStats').textContent=wc>0?`已输入约 ${wc} 字`:''; });
+});
+
+async function npNext(){
+  document.getElementById('npError').textContent='';
+  if(_npStep===1){
+    const name=document.getElementById('np_name').value.trim();
+    if(!name){document.getElementById('npError').textContent='请填写项目名称';return;}
+    const btn=document.getElementById('npNextBtn');
+    btn.innerHTML='<span>创建中…</span>'; btn.disabled=true;
+    const r=await fetch('/api/projects',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,source_title:document.getElementById('np_source').value||null,adaptation_type:document.getElementById('np_type').value,tone:document.getElementById('np_tone').value||null})});
+    const j=await r.json();
+    btn.disabled=false;
+    if(!j.success){document.getElementById('npError').textContent=j.error?.message||'创建失败';btn.innerHTML='下一步<span class="material-symbols-outlined text-[16px]">arrow_forward</span>';return;}
+    _npProjectId=j.data.id; _npStep=2;
+    document.getElementById('step1').classList.add('hidden');
+    document.getElementById('step2').classList.remove('hidden');
+    document.getElementById('step1Dot').querySelector('span').className='w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center text-[11px]';
+    document.getElementById('step2Dot').className='flex items-center gap-2 font-label-md text-[13px] text-primary font-bold';
+    document.getElementById('step2Dot').querySelector('span').className='w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-[11px]';
+    btn.innerHTML='<span class="material-symbols-outlined text-[16px]">auto_awesome</span>开始 AI 改编';
+  } else {
+    await npSubmitNovel();
+  }
+}
+
+async function npSubmitNovel(){
+  const btn=document.getElementById('npNextBtn'); btn.disabled=true; btn.innerHTML='<span>处理中…</span>';
+  const err=document.getElementById('npError');
+  const isUpload=!document.getElementById('uploadPanel').classList.contains('hidden')&&_uploadedFile;
+  const pasteText=document.getElementById('np_text').value.trim();
+  if(!isUpload&&!pasteText){err.textContent='请粘贴小说文本或上传文件';btn.disabled=false;btn.innerHTML='<span class="material-symbols-outlined text-[16px]">auto_awesome</span>开始 AI 改编';return;}
+  try{
+    let chapters=[];
+    if(isUpload){
+      const fd=new FormData(); fd.append('file',_uploadedFile); fd.append('auto_parse','true');
+      const r=await fetch(`/api/projects/${_npProjectId}/upload-text`,{method:'POST',body:fd});
+      const j=await r.json();
+      if(!j.success){err.textContent=j.error?.message||'上传失败';btn.disabled=false;btn.innerHTML='<span class="material-symbols-outlined text-[16px]">auto_awesome</span>开始 AI 改编';return;}
+      chapters=j.data?.parsed?.chapters||[];
+    } else {
+      const r=await fetch(`/api/projects/${_npProjectId}/chapters/parse`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({raw_text:pasteText,strategy:'auto'})});
+      const j=await r.json();
+      if(!j.success){err.textContent=j.error?.message||'章节解析失败';btn.disabled=false;btn.innerHTML='<span class="material-symbols-outlined text-[16px]">auto_awesome</span>开始 AI 改编';return;}
+      chapters=j.data?.chapters||[];
+    }
+    if(chapters.length<3){
+      err.textContent=`只识别到 ${chapters.length} 章，需要至少 3 章。请检查章节标题格式（如"第一章 xxx"）。`;
+      btn.disabled=false; btn.innerHTML='<span class="material-symbols-outlined text-[16px]">auto_awesome</span>开始 AI 改编';
+      showParsePreview(chapters); return;
+    }
+    showParsePreview(chapters);
+    for(const ch of chapters){
+      await fetch(`/api/projects/${_npProjectId}/chapters`,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({title:ch.title,content:ch.content||ch.preview||'',order:ch.order})});
+    }
+    closeNewProjectModal();
+    location.href='/workspace.html?project='+_npProjectId;
+  }catch(e){
+    err.textContent='发生错误，请重试';
+    btn.disabled=false; btn.innerHTML='<span class="material-symbols-outlined text-[16px]">auto_awesome</span>开始 AI 改编';
+  }
+}
+
+function showParsePreview(chapters){
+  document.getElementById('parseCount').textContent=`已识别 ${chapters.length} 章`;
+  document.getElementById('chapterList').innerHTML=chapters.map(c=>`<div class="flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container text-[13px]"><span class="text-on-surface-variant/50 w-5 text-right">${c.order}.</span><span class="flex-1 truncate">${c.title}</span><span class="text-on-surface-variant/50">${c.word_count||0}字</span></div>`).join('');
+  document.getElementById('parsePreview').classList.remove('hidden');
+}
+
+loadProjects();
+loadExamples();
+</script>
+</body>
+</html>

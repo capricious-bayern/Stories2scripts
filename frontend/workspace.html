@@ -1,0 +1,811 @@
+<!DOCTYPE html><html class="light" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Novel2Script AI - 剧本工作台</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237e5700'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20' font-family='serif' fill='%23ffdeac'%3E剧%3C/text%3E%3C/svg%3E"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet"/><script id="tailwind-config">tailwind.config = {darkMode:"class",theme:{extend:{"colors":{"secondary":"#5e5e5b","tertiary":"#3f6833","on-secondary-container":"#63635f","on-error-container":"#93000a","on-background":"#1c1b1b","primary-container":"#d9a036","on-secondary":"#ffffff","on-error":"#ffffff","background":"#fcf9f8","on-primary-fixed-variant":"#5f4100","secondary-fixed-dim":"#c8c6c2","on-tertiary-fixed":"#022100","surface-variant":"#e5e2e1","surface-container":"#f0eded","secondary-fixed":"#e4e2dd","tertiary-fixed-dim":"#a4d393","on-primary":"#ffffff","outline":"#827564","on-primary-container":"#553900","error":"#ba1a1a","on-tertiary":"#ffffff","primary-fixed-dim":"#f9bc50","surface-container-low":"#f6f3f2","tertiary-fixed":"#c0f0ad","surface":"#fcf9f8","surface-container-highest":"#e5e2e1","surface-tint":"#7e5700","on-secondary-fixed-variant":"#474744","surface-container-high":"#eae7e7","inverse-primary":"#f9bc50","on-surface-variant":"#504536","outline-variant":"#d4c4b0","inverse-on-surface":"#f3f0ef","primary-fixed":"#ffdeac","secondary-container":"#e1dfdb","surface-bright":"#fcf9f8","surface-container-lowest":"#ffffff","on-tertiary-container":"#204716","primary":"#7e5700","on-primary-fixed":"#281900","on-tertiary-fixed-variant":"#28501e","surface-dim":"#dcd9d9","on-surface":"#1c1b1b","error-container":"#ffdad6","tertiary-container":"#89b678","on-secondary-fixed":"#1b1c19","inverse-surface":"#313030"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"24px","margin-desktop":"64px","unit":"8px","margin-mobile":"20px","section-gap":"80px","container-max-width":"1280px"},"fontFamily":{"headline-md":["Literata"],"headline-lg":["Literata"],"body-md":["Hanken Grotesk"],"display-lg":["Literata"],"headline-lg-mobile":["Literata"],"script-mono":["Courier Prime"],"label-md":["Hanken Grotesk"],"body-lg":["Hanken Grotesk"]},"fontSize":{"headline-md":["24px",{"lineHeight":"32px","fontWeight":"500"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}],"body-md":["16px",{"lineHeight":"26px","fontWeight":"400"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","fontWeight":"600"}],"script-mono":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-md":["14px",{"lineHeight":"20px","letterSpacing":"0.05em","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"30px","fontWeight":"400"}]}}}}</script><style>.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}::-webkit-scrollbar{width:6px;height:6px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:#d4c4b0;border-radius:4px;}::-webkit-scrollbar-thumb:hover{background:#827564;}</style></head><body class="bg-surface text-on-surface font-body-md text-body-md antialiased overflow-hidden"><div class="flex h-screen w-full"><nav class="fixed left-0 top-0 h-full overflow-y-auto w-64 flex flex-col border-r border-outline-variant bg-surface z-50"><div class="p-gutter border-b border-outline-variant flex items-center gap-4"><div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline-md font-bold">剧</div><div class="flex flex-col"><span class="font-headline-md text-headline-md font-bold text-primary">Novel2Script AI</span><span class="font-label-md text-label-md text-on-surface-variant">专业剧本创作</span></div></div><div class="p-gutter"><button onclick="location.href='/'" class="w-full py-2 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-tint transition-colors shadow-sm"><span class="material-symbols-outlined text-[18px]">add</span>新建项目</button></div><ul class="flex flex-col flex-1 px-4 gap-2 mt-4"><li><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="/"><span class="material-symbols-outlined">folder_copy</span><span class="font-label-md text-label-md">我的项目</span></a></li><li><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">psychology</span><span class="font-label-md text-label-md">AI 分析</span></a></li><li><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary font-bold border-r-4 border-primary bg-primary-container/10" href="/workspace.html"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">movie_edit</span><span class="font-label-md text-label-md">剧本工作台</span></a></li><li><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">palette</span><span class="font-label-md text-label-md">视觉设定</span></a></li><li><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">settings</span><span class="font-label-md text-label-md">设置</span></a></li></ul><ul class="flex flex-col px-4 pb-gutter border-t border-outline-variant pt-4 mt-auto gap-2"><li><a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="/schema.html"><span class="material-symbols-outlined">schema</span><span class="font-label-md text-label-md">YAML 模板</span></a></li></ul></nav><div class="flex-1 flex flex-col ml-64 h-screen overflow-hidden bg-surface-container-low"><header class="w-full h-16 sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant shadow-sm flex justify-between items-center px-gutter"><div class="flex items-center gap-8"><div class="hidden md:flex items-center gap-6"><a class="font-label-md text-label-md text-secondary hover:text-primary" href="/">主页</a><a class="font-label-md text-label-md text-secondary hover:text-primary" href="#">AI 分析</a><a class="font-label-md text-label-md text-primary border-b-2 border-primary font-semibold pb-1 opacity-80" href="/workspace.html">剧本编辑</a><a class="font-label-md text-label-md text-secondary hover:text-primary" href="#">视觉工具</a></div></div><div class="flex items-center gap-4"><button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant"><span class="material-symbols-outlined">search</span></button><div class="flex items-center gap-2"><button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant"><span class="material-symbols-outlined">notifications</span></button><button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant"><span class="material-symbols-outlined">history</span></button><button id="cloudBtn" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant"><span class="material-symbols-outlined">cloud_done</span></button></div><div class="h-6 w-px bg-outline-variant mx-2"></div><button onclick="runAICheck()" class="px-4 py-2 rounded border border-outline text-on-surface font-label-md text-label-md hover:bg-surface-variant transition-colors">AI 质量检查</button><button onclick="showExportMenu()" class="px-4 py-2 rounded bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-surface-tint hover:text-white transition-colors">导出剧本</button></div></header><div id="projectHeader" class="w-full bg-surface border-b border-outline-variant px-gutter py-4 flex justify-between items-end flex-shrink-0"><div><div class="flex items-center gap-3 mb-1"><span class="px-2 py-1 rounded bg-secondary-container text-on-secondary-container font-label-md text-[12px] uppercase tracking-wider" id="adaptBadge">Series</span><h1 class="font-headline-lg text-headline-lg text-on-surface m-0" id="projectTitle">新建项目</h1></div><div class="flex items-center gap-4 text-on-surface-variant font-body-md text-body-md"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">target</span><span id="projectTone">—</span></span></div></div><div class="flex items-center gap-3"><button onclick="openYamlEditor()" class="px-4 py-2 rounded border border-outline text-on-surface font-label-md text-label-md hover:bg-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">code</span>编辑 YAML</button><button onclick="openVisualPanel()" class="px-4 py-2 rounded border border-outline text-on-surface font-label-md text-label-md hover:bg-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">brush</span>视觉设定</button><button id="generateBtn" onclick="generateScript()" class="px-6 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-surface-tint flex items-center gap-2 shadow-[0_4px_12px_rgba(126,87,0,0.2)]"><span class="material-symbols-outlined text-[18px]">auto_awesome</span>生成剧本</button></div></div><div class="flex-1 flex overflow-hidden min-h-0"><aside class="w-[280px] bg-surface border-r border-outline-variant flex flex-col flex-shrink-0 h-full"><div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low"><span class="font-label-md text-label-md text-on-surface font-bold uppercase tracking-widest">大纲</span><button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">filter_list</span></button></div><div id="outlinePanel" class="flex-1 overflow-y-auto p-4 space-y-1"><div class="text-center text-on-surface-variant py-8 font-body-md text-sm">加载大纲中…</div></div></aside><main class="flex-1 overflow-y-auto bg-surface-container-low p-8 relative"><div class="w-full max-w-[850px] mx-auto"><div class="px-4 pt-4 pb-2 text-right font-script-mono text-script-mono text-on-surface-variant/40">1.</div><div id="scriptCanvas" class="pb-16 font-script-mono text-script-mono text-on-surface leading-relaxed"><div class="text-center text-on-surface-variant py-16" id="emptyCanvas"><p class="text-lg mb-4">欢迎使用 Novel2Script AI</p><p class="text-sm mb-8">先添加章节并提交 AI 分析，然后生成剧本</p><div class="flex flex-col gap-3 max-w-xs mx-auto"><button onclick="showNewProjectForm()" class="px-6 py-3 bg-primary text-on-primary rounded-full font-label-md">新建项目</button><a href="/" class="px-6 py-3 border border-outline text-on-surface rounded-full font-label-md text-center">打开已有项目</a></div></div></div></main><aside class="w-[320px] bg-surface border-l border-outline-variant flex flex-col flex-shrink-0 h-full overflow-y-auto"><div class="p-4 border-b border-outline-variant sticky top-0 bg-surface/95 backdrop-blur z-10 flex justify-between items-center"><span class="font-label-md text-label-md text-on-surface font-bold uppercase tracking-widest flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">analytics</span>洞察面板</span></div><div class="p-4 space-y-8"><section><h3 class="font-label-md text-[12px] text-on-surface-variant uppercase tracking-wider mb-4 border-b border-outline-variant pb-1">当前任务</h3><div id="taskPanel"><p class="text-on-surface-variant text-sm font-body-md">暂无进行中的任务</p></div></section><section><h3 class="font-label-md text-[12px] text-on-surface-variant uppercase tracking-wider mb-4 border-b border-outline-variant pb-1">质量报告</h3><div id="qualityPanel"><p class="text-on-surface-variant text-sm font-body-md">生成剧本后查看质量报告</p></div></section><section><h3 class="font-label-md text-[12px] text-on-surface-variant uppercase tracking-wider mb-4 border-b border-outline-variant pb-1">快捷操作</h3><div class="space-y-2"><button onclick="showChapterForm()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-surface-container-high text-sm font-body-md flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">add</span>添加章节</button><button onclick="generateScript()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-surface-container-high text-sm font-body-md flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">auto_awesome</span>生成剧本（自动分析）</button></div></section></div></aside></div></div></div>
+
+<!-- Toast 提示 -->
+<div id="toastContainer" class="fixed top-6 right-6 z-[999] flex flex-col gap-3 pointer-events-none"></div>
+
+<!-- Modal: New Project / Chapter -->
+<div id="modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+  <div class="bg-surface rounded-xl p-6 w-full max-w-lg shadow-xl">
+    <h2 id="modalTitle" class="font-headline-md text-headline-md mb-4">新建项目</h2>
+    <div id="modalContent"></div>
+    <div class="flex gap-3 mt-6 justify-end">
+      <button onclick="closeModal()" class="px-4 py-2 border border-outline rounded font-label-md text-label-md hover:bg-surface-variant">取消</button>
+      <button id="modalSubmit" onclick="submitModal()" class="px-6 py-2 bg-primary text-on-primary rounded-full font-label-md text-label-md">确认</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentProjectId = new URLSearchParams(location.search).get('project');
+let currentMode = null;
+let pollTimer = null;
+
+async function init(){
+  if(currentProjectId){
+    await loadProject(currentProjectId);
+  } else {
+    // 没有 project 参数，跳转到首页选择项目
+    location.href = '/';
+  }
+}
+
+async function loadProject(id){
+  try{
+    const r = await fetch('/api/projects/'+id);
+    const j = await r.json();
+    if(!j.success) return;
+    const p = j.data;
+    document.getElementById('projectTitle').textContent = p.name;
+    document.getElementById('projectTone').textContent = p.tone||p.adaptation_type;
+    document.getElementById('adaptBadge').textContent = p.adaptation_type;
+    await loadScript(id);   // 1. 先尝试加载剧本
+    await loadOutline(id);  // 2. 加载大纲（若无剧本则显示章节原文）
+    // 3. 只有在没有剧本 且 没有显示章节内容时，才尝试展示分析结果
+    //    （即章节为空的情况才需要 fallback 到分析视图）
+    if(!window._hasScript){
+      // 检查是否有待确认的分析结果
+      const ar = await fetch('/api/projects/'+id+'/analysis');
+      const aj = await ar.json();
+      if(aj.success && aj.data && aj.data.status==='generated'){
+        // 有分析结果未确认：在右侧面板提示，不覆盖章节原文
+        document.getElementById('taskPanel').innerHTML = `
+          <div class="bg-tertiary-fixed/20 border border-tertiary-fixed-dim rounded-xl p-4">
+            <p class="font-label-md text-sm text-tertiary font-bold mb-2">✓ 分析已完成</p>
+            <p class="text-[13px] text-on-surface-variant mb-3">AI 分析结果已就绪，可以查看并确认。</p>
+            <button onclick="showAnalysisInCanvas(window._analysisData)" class="w-full px-3 py-2 bg-tertiary text-on-tertiary rounded-lg font-label-md text-[13px] flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-[16px]">psychology</span>查看分析结果
+            </button>
+          </div>`;
+        window._analysisData = aj.data;
+      }
+    }
+    if(p.active_tasks?.length) pollTask(p.active_tasks[0].id);
+  }catch(e){console.error(e);}
+}
+
+async function loadOutline(id){
+  const r = await fetch('/api/projects/'+id+'/chapters');
+  const j = await r.json();
+  const chapters = j.data||[];
+  const panel = document.getElementById('outlinePanel');
+  if(!chapters.length){panel.innerHTML='<div class="text-center text-on-surface-variant py-8 text-sm">暂无章节，请添加章节</div>';return;}
+  panel.innerHTML = chapters.map(c=>`
+    <div class="group px-3 py-2 rounded-lg cursor-pointer hover:bg-surface-container-high transition-colors" onclick="showChapterPreview('${c.id}','${c.title.replace(/'/g,"\\'")}')">
+      <div class="flex items-start gap-2">
+        <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">bookmark</span>
+        <div><h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary">${c.title}</h4>
+        <p class="font-body-md text-[13px] text-on-surface-variant truncate">${c.word_count} 字</p></div>
+      </div>
+    </div>`).join('');
+  // 如果没有剧本，在画布显示章节内容
+  window._chapters = chapters;
+  if(chapters.length && !window._hasScript){
+    showChaptersInCanvas(chapters);
+  }
+}
+
+function showChaptersInCanvas(chapters){
+  const canvas = document.getElementById('scriptCanvas');
+  let html = '<div class="mb-8 p-4 border border-tertiary-fixed-dim bg-tertiary-fixed/10 rounded-lg"><p class="text-tertiary font-label-md text-sm flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">info</span>以下为小说原文预览（共 '+chapters.length+' 章）。请点击右侧「提交 AI 分析」开始改编流程。</p></div>';
+  for(const ch of chapters){
+    html += `<div class="mb-8"><div class="mb-4 font-bold tracking-wider text-on-surface-variant">${ch.title}</div>`;
+    const lines = ch.content.split('\n').filter(l=>l.trim());
+    html += lines.map(l=>`<div class="mb-3 text-justify text-on-surface/80">${l}</div>`).join('');
+    html += '</div><div class="border-t border-outline-variant/30 my-6"></div>';
+  }
+  canvas.innerHTML = html;
+}
+
+function showChapterPreview(chapterId, title){
+  if(!window._chapters) return;
+  const ch = window._chapters.find(c=>c.id===chapterId);
+  if(!ch) return;
+  const canvas = document.getElementById('scriptCanvas');
+  const lines = ch.content.split('\n').filter(l=>l.trim());
+  canvas.innerHTML = `<div class="mb-6 font-bold tracking-wider">${ch.title}</div>` +
+    lines.map(l=>`<div class="mb-3 text-justify">${l}</div>`).join('');
+}
+
+async function loadScript(id){
+  const r = await fetch('/api/projects/'+id+'/script');
+  const j = await r.json();
+  if(!j.success||!j.data){ window._hasScript=false; return; }
+  window._hasScript=true;
+  const script = j.data;
+  renderScript(script.document);
+  renderQuality(script.quality_report);
+}
+
+function renderScript(doc){
+  const canvas = document.getElementById('scriptCanvas');
+  if(!doc||!doc.acts?.length){return;}
+  let html = '';
+  for(const act of doc.acts){
+    html += `<div class="mb-8 font-bold uppercase tracking-wider text-on-surface-variant/60 text-sm">── ${act.title} ──</div>`;
+    for(const scene of act.scenes||[]){
+      html += `<div class="mb-6 font-bold uppercase tracking-wider">${scene.index||''}. ${scene.int_ext||''}. ${scene.location_name||scene.location_id||''} - ${scene.time_of_day||''}</div>`;
+      for(const a of scene.action||[]){html += `<div class="mb-4 text-justify">${a.text}</div>`;}
+      for(const d of scene.dialogue||[]){
+        html += `<div class="mt-6 mb-1 text-center uppercase font-bold tracking-widest pl-[20%]">${d.speaker_name||d.speaker_id}</div>`;
+        if(d.parenthetical) html += `<div class="mb-1 text-center pl-[20%] text-on-surface-variant italic">(${d.parenthetical})</div>`;
+        html += `<div class="mb-4 mx-auto w-[60%] pl-[10%]">${d.text}</div>`;
+      }
+    }
+  }
+  canvas.innerHTML = html;
+}
+
+function renderQuality(qr){
+  const panel = document.getElementById('qualityPanel');
+  if(!qr){return;}
+  const score = qr.score||0;
+  const metrics = qr.scene_reports?.[0]?.metrics||[];
+  let html = `<div class="mb-4"><div class="flex justify-between mb-1"><span class="text-sm font-body-md">Overall Score</span><span class="font-bold text-primary">${score}/100</span></div><div class="w-full bg-surface-variant rounded-full h-1.5"><div class="bg-primary h-1.5 rounded-full" style="width:${score}%"></div></div></div>`;
+  for(const m of metrics){
+    const pct = (m.score/m.max)*100;
+    html += `<div class="mb-3"><div class="flex justify-between mb-1"><span class="text-[13px] font-body-md">${m.label}</span><span class="font-bold text-[14px] text-tertiary">${m.score}/${m.max}</span></div><div class="w-full bg-surface-variant rounded-full h-1"><div class="bg-tertiary h-1 rounded-full" style="width:${pct}%"></div></div><p class="mt-1 text-[12px] text-on-surface-variant">${m.comment}</p></div>`;
+  }
+  panel.innerHTML = html;
+}
+
+function pollTask(taskId){
+  if(pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(async()=>{
+    const r = await fetch('/api/tasks/'+taskId);
+    const j = await r.json();
+    if(!j.success) return;
+    const t = j.data;
+    showTaskProgress(t);
+    if(['succeeded','failed','canceled'].includes(t.status)){
+      clearInterval(pollTimer);
+      if(t.status==='succeeded' && currentProjectId){
+        if(t.type==='analysis'){
+          if(window._afterAnalysis === 'generate'){
+            window._afterAnalysis = null;
+            toast('分析完成，正在生成剧本…','success');
+            await autoConfirmAndGenerate();
+          } else {
+            // 手动分析完成，只刷新项目
+            await loadProject(currentProjectId);
+          }
+        } else if(t.type==='script_generate'){
+          await loadProject(currentProjectId);
+          toast('剧本生成完成，正在生成视觉设定…','success');
+          // 自动触发视觉设定生成
+          await triggerVisualBible();
+        } else if(t.type==='visual_bible_generate'){
+          await loadProject(currentProjectId);
+          toast('视觉设定生成完成，正在生成配图 Prompt…','success');
+          await triggerVisualPrompts();
+        } else if(t.type==='visual_prompts_generate'){
+          await loadProject(currentProjectId);
+          toast('配图 Prompt 生成完成！','success');
+          refreshVisualPanel();
+        } else {
+          await loadProject(currentProjectId);
+          toast('任务已完成！','success');
+        }
+      } else if(t.status==='failed'){
+        toast('任务失败：'+(t.error?.message||'未知错误'),'error');
+      }
+    }
+  },2000);
+}
+
+function showTaskProgress(task){
+  const panel = document.getElementById('taskPanel');
+  const colors = {pending:'text-secondary',running:'text-primary',succeeded:'text-tertiary',failed:'text-error',canceled:'text-secondary'};
+  const statusLabels = {pending:'等待中',running:'进行中',succeeded:'已完成',failed:'失败',canceled:'已取消'};
+  const typeLabels = {analysis:'AI 分析',script_generate:'剧本生成',visual_bible_generate:'视觉设定',visual_prompts_generate:'配图 Prompt',yaml_repair:'YAML 修复'};
+  panel.innerHTML = `<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+    <div class="flex justify-between items-center mb-2"><span class="font-label-md text-label-md font-bold">${typeLabels[task.type]||task.type}</span><span class="font-label-md text-[12px] ${colors[task.status]||''}">${statusLabels[task.status]||task.status}</span></div>
+    ${task.stage_label?`<p class="text-[13px] text-on-surface-variant mb-3">${task.stage_label}</p>`:''}
+    <div class="w-full bg-surface-variant rounded-full h-1.5 overflow-hidden"><div class="bg-primary h-1.5 rounded-full transition-all" style="width:${task.progress}%"></div></div>
+    <div class="flex justify-between mt-2 text-[12px] text-on-surface-variant"><span>已完成 ${task.progress}%</span></div>
+    ${task.error?`<p class="text-error text-[12px] mt-2">${task.error.message}</p>`:''}
+  </div>`;
+}
+
+async function loadAnalysisResult(id){
+  const r = await fetch('/api/projects/'+id+'/analysis');
+  const j = await r.json();
+  if(!j.success||!j.data) return;
+  const a = j.data;
+  window._analysisData = a;
+  if(a.status==='confirmed'){
+    return;
+  }
+  if(a.status==='generated'){
+    showAnalysisInCanvas(a);
+    document.getElementById('taskPanel').innerHTML = `
+      <div class="bg-tertiary-fixed/20 border border-tertiary-fixed-dim rounded-xl p-4">
+        <p class="font-label-md text-sm text-tertiary font-bold mb-1">✓ 分析完成</p>
+        <p class="text-[13px] text-on-surface-variant">请在画布中确认分析结果，然后生成剧本。</p>
+      </div>`;
+  }
+}
+
+function showAnalysisInCanvas(a){
+  const canvas = document.getElementById('scriptCanvas');
+  const chars = a.characters||[];
+  const events = a.key_events||[];
+  const scenes = a.scene_candidates||[];
+
+  let html = `
+    <div class="mb-6 p-4 border border-tertiary-fixed-dim bg-tertiary-fixed/10 rounded-lg">
+      <p class="text-tertiary font-label-md text-sm font-bold flex items-center gap-2 mb-1">
+        <span class="material-symbols-outlined text-[16px]">psychology</span>AI 分析完成，请确认后生成剧本
+      </p>
+      <p class="text-[13px] text-on-surface-variant">核对下方分析结果无误后，点击「确认分析并生成剧本」继续。</p>
+    </div>
+
+    <div class="mb-2 font-body-md text-body-md text-on-surface-variant italic border-l-2 border-primary-container pl-3 mb-8">${a.summary||''}</div>
+
+    <div class="mb-6">
+      <h3 class="font-bold text-sm uppercase tracking-wider text-on-surface-variant mb-3">角色（${chars.length}）</h3>
+      <div class="flex flex-wrap gap-2">
+        ${chars.map(c=>`
+          <div class="px-3 py-1.5 bg-surface-container rounded-lg border border-outline-variant text-[13px]">
+            <span class="font-semibold">${c.name}</span>
+            ${c.aliases?.length?`<span class="text-on-surface-variant ml-1">/ ${c.aliases.join('、')}</span>`:''}
+            <span class="text-on-surface-variant ml-2 text-[11px]">${{protagonist:'主角',antagonist:'反派',supporting:'配角',minor:'次要'}[c.role]||c.role||''}</span>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="mb-6">
+      <h3 class="font-bold text-sm uppercase tracking-wider text-on-surface-variant mb-3">关键事件（${events.length}）</h3>
+      <div class="space-y-2">
+        ${events.map((e,i)=>`
+          <div class="flex gap-3 text-[13px]">
+            <span class="text-on-surface-variant/50 font-mono w-5 flex-shrink-0">${i+1}.</span>
+            <div><span class="font-semibold">${e.title}</span><span class="text-on-surface-variant ml-2">— ${e.summary}</span></div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="mb-8">
+      <h3 class="font-bold text-sm uppercase tracking-wider text-on-surface-variant mb-3">候选场景（${scenes.length}）</h3>
+      <div class="space-y-2">
+        ${scenes.map(s=>`
+          <div class="flex gap-3 text-[13px] items-start">
+            <span class="text-tertiary font-mono flex-shrink-0">${s.score?Math.round(s.score*100)+'%':''}</span>
+            <div><span class="font-semibold">${s.title}</span><span class="text-on-surface-variant ml-2">${s.summary}</span></div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="flex gap-3 pt-4 border-t border-outline-variant">
+      <button onclick="confirmAnalysis()" class="px-6 py-3 bg-primary text-on-primary rounded-full font-label-md text-label-md hover:bg-surface-tint flex items-center gap-2 shadow-[0_4px_12px_rgba(126,87,0,0.2)]">
+        <span class="material-symbols-outlined text-[18px]">auto_awesome</span>确认分析并生成剧本
+      </button>
+      <button onclick="startAnalysis()" class="px-4 py-3 border border-outline text-on-surface rounded-full font-label-md text-label-md hover:bg-surface-variant flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">refresh</span>重新分析
+      </button>
+    </div>`;
+  canvas.innerHTML = html;
+}
+
+async function confirmAnalysis(){
+  if(!currentProjectId) return;
+  const r = await fetch('/api/projects/'+currentProjectId+'/analysis/confirm',{
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({edits:{}})
+  });
+  const j = await r.json();
+  if(!j.success){ toast(j.error?.message||'确认失败','error'); return; }
+  toast('分析已确认，正在生成剧本…','success');
+  // 立即触发剧本生成
+  const r2 = await fetch('/api/projects/'+currentProjectId+'/script/generate',{
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({structure:'three_act',language:'zh',include_quality_report:true})
+  });
+  const j2 = await r2.json();
+  if(j2.success) pollTask(j2.data.task_id);
+  else toast(j2.error?.message||'剧本生成启动失败','error');
+}
+
+// ── Toast ─────────────────────────────────────────────────────
+function toast(msg, type='info'){
+  const colors = {
+    info:'bg-surface border-outline-variant text-on-surface',
+    success:'bg-tertiary-fixed border-tertiary-fixed-dim text-on-tertiary-fixed',
+    error:'bg-error-container border-error text-on-error-container',
+    warning:'bg-primary-fixed border-primary-container text-on-primary-fixed'
+  };
+  const icons = {info:'info',success:'check_circle',error:'error',warning:'warning'};
+  const el = document.createElement('div');
+  el.className = `pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl border shadow-lg max-w-xs font-body-md text-sm transition-all ${colors[type]||colors.info}`;
+  el.innerHTML = `<span class="material-symbols-outlined text-[18px] mt-0.5 flex-shrink-0">${icons[type]||'info'}</span><span class="flex-1">${msg}</span><button onclick="this.parentElement.remove()" class="opacity-50 hover:opacity-100 ml-2 flex-shrink-0"><span class="material-symbols-outlined text-[16px]">close</span></button>`;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(()=>el.remove(), 5000);
+}
+
+async function startAnalysis(){
+  if(!currentProjectId){toast('请先创建或选择项目','warning');return;}
+  const r = await fetch('/api/projects/'+currentProjectId+'/analysis',{method:'POST'});
+  const j = await r.json();
+  if(j.success) pollTask(j.data.task_id);
+  else toast(j.error?.message||'分析启动失败','error');
+}
+
+async function generateScript(){
+  if(!currentProjectId){showNewProjectForm();return;}
+
+  // 一键全流程：检查是否已有剧本
+  const sr = await fetch('/api/projects/'+currentProjectId+'/script');
+  const sj = await sr.json();
+  if(sj.success && sj.data){
+    // 已有剧本，直接重新生成
+    const r = await fetch('/api/projects/'+currentProjectId+'/script/generate',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({structure:'three_act',language:'zh',include_quality_report:true})
+    });
+    const j = await r.json();
+    if(j.success){ pollTask(j.data.task_id); return; }
+    else{ toast(j.error?.message||'重新生成失败','error'); return; }
+  }
+
+  // 没有剧本：检查分析状态
+  const ar = await fetch('/api/projects/'+currentProjectId+'/analysis');
+  const aj = await ar.json();
+
+  if(!aj.success || !aj.data || aj.data.status === 'not_started'){
+    // 没有分析，先分析再自动确认再生成
+    toast('正在启动 AI 分析，完成后自动生成剧本…','info');
+    const r = await fetch('/api/projects/'+currentProjectId+'/analysis',{method:'POST'});
+    const j = await r.json();
+    if(!j.success){ toast(j.error?.message||'分析启动失败','error'); return; }
+    window._afterAnalysis = 'generate';
+    pollTask(j.data.task_id);
+    return;
+  }
+
+  if(aj.data.status === 'generated'){
+    // 有分析但未确认，先自动确认再生成
+    await autoConfirmAndGenerate();
+    return;
+  }
+
+  if(aj.data.status === 'confirmed'){
+    // 已确认，直接生成
+    const r = await fetch('/api/projects/'+currentProjectId+'/script/generate',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({structure:'three_act',language:'zh',include_quality_report:true})
+    });
+    const j = await r.json();
+    if(j.success) pollTask(j.data.task_id);
+    else toast(j.error?.message||'生成失败','error');
+  }
+}
+
+async function autoConfirmAndGenerate(){
+  // 自动确认分析（无需用户手动确认）
+  const cr = await fetch('/api/projects/'+currentProjectId+'/analysis/confirm',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({edits:{}})
+  });
+  const cj = await cr.json();
+  if(!cj.success){ toast('确认分析失败：'+cj.error?.message,'error'); return; }
+
+  // 立即生成剧本
+  const r = await fetch('/api/projects/'+currentProjectId+'/script/generate',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({structure:'three_act',language:'zh',include_quality_report:true})
+  });
+  const j = await r.json();
+  if(j.success) pollTask(j.data.task_id);
+  else toast(j.error?.message||'剧本生成失败','error');
+}
+
+// ── 视觉设定 & Prompt 链式触发 ─────────────────────────────────
+async function triggerVisualBible(){
+  if(!currentProjectId) return;
+  const r = await fetch('/api/projects/'+currentProjectId+'/visual-bible/generate',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({preserve_locked:true})
+  });
+  const j = await r.json();
+  if(j.success) pollTask(j.data.task_id);
+  else toast('视觉设定启动失败：'+(j.error?.message||''),'error');
+}
+
+async function triggerVisualPrompts(){
+  if(!currentProjectId) return;
+  const r = await fetch('/api/projects/'+currentProjectId+'/visual-prompts/generate',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({language:'both',keyframes_per_scene:3})
+  });
+  const j = await r.json();
+  if(j.success) pollTask(j.data.task_id);
+  else toast('配图Prompt启动失败：'+(j.error?.message||''),'error');
+}
+
+function refreshVisualPanel(){
+  // If visual panel is open, reload it
+  if(!document.getElementById('visualModal').classList.contains('hidden')){
+    openVisualPanel();
+  }
+}
+
+async function runAICheck(){
+  if(!currentProjectId) return;
+  const r = await fetch('/api/projects/'+currentProjectId+'/script/validate',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({use_stored:true})
+  });
+  const j = await r.json();
+  if(j.success){
+    const v = j.data;
+    if(v.valid) toast('YAML 校验通过，未发现错误','success');
+    else toast(`发现 ${v.summary.error_count} 个错误，${v.summary.warning_count} 个警告`,'warning');
+  }
+}
+
+async function exportScript(){
+  if(!currentProjectId) return;
+  window.open('/api/projects/'+currentProjectId+'/export/yaml');
+}
+
+// ── YAML 编辑器 ────────────────────────────────────────────────
+let _yamlVersion = null;
+let _yamlDirty = false;
+
+async function openYamlEditor(){
+  if(!currentProjectId){ toast('请先打开项目','warning'); return; }
+  const r = await fetch('/api/projects/'+currentProjectId+'/script?format=yaml');
+  const j = await r.json();
+  if(!j.success||!j.data){ toast('暂无剧本，请先生成剧本','warning'); return; }
+  _yamlVersion = j.data.version;
+  _yamlDirty = false;
+  const ta = document.getElementById('yamlTextarea');
+  ta.value = j.data.yaml;
+  document.getElementById('yamlDirtyBadge').classList.add('hidden');
+  document.getElementById('yamlValidationBar').classList.add('hidden');
+  document.getElementById('yamlModal').classList.remove('hidden');
+  ta.focus();
+  // show existing validation if any
+  if(j.data.validation && !j.data.validation.valid){
+    showValidationBar(j.data.validation);
+  }
+}
+
+function closeYamlEditor(){
+  if(_yamlDirty && !confirm('有未保存的修改，确定关闭吗？')) return;
+  document.getElementById('yamlModal').classList.add('hidden');
+  _yamlDirty = false;
+}
+
+function onYamlChange(){
+  if(!_yamlDirty){
+    _yamlDirty = true;
+    document.getElementById('yamlDirtyBadge').classList.remove('hidden');
+  }
+}
+
+async function saveYaml(){
+  if(!currentProjectId || _yamlVersion===null) return;
+  const yaml = document.getElementById('yamlTextarea').value;
+  const btn = document.getElementById('yamlSaveBtn');
+  btn.disabled = true; btn.textContent = '保存中…';
+  const r = await fetch('/api/projects/'+currentProjectId+'/script/yaml',{
+    method:'PUT', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({yaml, version:_yamlVersion, do_validate:true})
+  });
+  const j = await r.json();
+  btn.disabled = false; btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">save</span>保存';
+  if(j.success){
+    _yamlVersion = j.data.version;
+    _yamlDirty = false;
+    document.getElementById('yamlDirtyBadge').classList.add('hidden');
+    toast('YAML 已保存','success');
+    if(j.data.validation) showValidationBar(j.data.validation);
+  } else {
+    toast(j.error?.message||'保存失败','error');
+  }
+}
+
+async function validateYaml(){
+  if(!currentProjectId) return;
+  const yaml = document.getElementById('yamlTextarea').value;
+  const r = await fetch('/api/projects/'+currentProjectId+'/script/validate',{
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({use_stored:false, yaml})
+  });
+  const j = await r.json();
+  if(j.success) showValidationBar(j.data);
+}
+
+function showValidationBar(validation){
+  const bar = document.getElementById('yamlValidationBar');
+  if(validation.valid){
+    bar.className = 'px-6 py-2 border-b border-outline-variant bg-tertiary-fixed/20 text-sm flex items-center gap-2 text-tertiary flex-shrink-0';
+    bar.innerHTML = '<span class="material-symbols-outlined text-[16px]">check_circle</span>校验通过，未发现错误';
+  } else {
+    const s = validation.summary||{};
+    bar.className = 'px-6 py-2 border-b border-outline-variant bg-error-container/30 text-sm flex-shrink-0';
+    bar.innerHTML = `<div class="flex items-center gap-2 text-on-error-container mb-1"><span class="material-symbols-outlined text-[16px]">error</span><strong>发现 ${s.error_count||0} 个错误，${s.warning_count||0} 个警告</strong></div>`
+      + (validation.issues||[]).slice(0,5).map(i=>`<div class="text-[12px] text-on-error-container/80 ml-6 mb-0.5">${i.severity==='error'?'❌':'⚠️'} ${i.message}${i.path?' <span class="opacity-60">('+i.path+')</span>':''}</div>`).join('');
+  }
+  bar.classList.remove('hidden');
+}
+
+// ── 导出菜单 ───────────────────────────────────────────────────
+function showExportMenu(){
+  if(!currentProjectId){ toast('请先打开项目','warning'); return; }
+  document.getElementById('exportModal').classList.remove('hidden');
+}
+
+function closeExportMenu(){
+  document.getElementById('exportModal').classList.add('hidden');
+}
+
+async function doExport(type){
+  closeExportMenu();
+  if(!currentProjectId) return;
+  const urls = {
+    yaml:     `/api/projects/${currentProjectId}/export/yaml`,
+    markdown: `/api/projects/${currentProjectId}/export/markdown`,
+    prompts:  `/api/projects/${currentProjectId}/export/prompts?format=json`,
+  };
+  const url = urls[type];
+  if(!url) return;
+  // fetch to check for errors before opening
+  const r = await fetch(url);
+  if(!r.ok){
+    try{
+      const j = await r.json();
+      if(j.error?.code==='YAML_INVALID'){
+        toast('YAML 校验未通过，请先修复错误再导出','error'); return;
+      }
+      if(j.error?.code==='PRECONDITION_FAILED'){
+        toast(j.error.message||'前置条件未满足','warning'); return;
+      }
+      toast(j.error?.message||'导出失败','error');
+    } catch(e){ toast('导出失败','error'); }
+    return;
+  }
+  // Trigger download
+  const blob = await r.blob();
+  const disp = r.headers.get('content-disposition')||'';
+  const fnMatch = disp.match(/filename="?([^"]+)"?/);
+  const filename = fnMatch?fnMatch[1]:(type==='yaml'?'script.yaml':type==='markdown'?'script.md':'prompts.json');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast(`已导出 ${filename}`,'success');
+}
+
+// ── Modal helpers ─────────────────────────────────────────────────────────
+function showNewProjectForm(){
+  currentMode = 'project';
+  document.getElementById('modalTitle').textContent = '新建项目';
+  document.getElementById('modalContent').innerHTML = `
+    <div class="space-y-3">
+      <div><label class="text-sm font-label-md block mb-1">项目名称 *</label><input id="f_name" class="w-full border border-outline rounded px-3 py-2 text-sm" placeholder="如：长安十二时辰改编"/></div>
+      <div><label class="text-sm font-label-md block mb-1">原作名</label><input id="f_source" class="w-full border border-outline rounded px-3 py-2 text-sm" placeholder="原著标题"/></div>
+      <div><label class="text-sm font-label-md block mb-1">改编类型 *</label><select id="f_type" class="w-full border border-outline rounded px-3 py-2 text-sm"><option value="series">剧集</option><option value="movie">电影</option><option value="short_drama">短剧</option><option value="stage">舞台剧</option></select></div>
+      <div><label class="text-sm font-label-md block mb-1">语气风格</label><input id="f_tone" class="w-full border border-outline rounded px-3 py-2 text-sm" placeholder="如：悬疑/古装/快节奏"/></div>
+    </div>`;
+  document.getElementById('modal').classList.remove('hidden');
+}
+
+function showChapterForm(){
+  if(!currentProjectId){showNewProjectForm();return;}
+  currentMode = 'chapter';
+  document.getElementById('modalTitle').textContent = '添加章节';
+  document.getElementById('modalContent').innerHTML = `
+    <div class="space-y-3">
+      <div><label class="text-sm font-label-md block mb-1">章节标题 *</label><input id="c_title" class="w-full border border-outline rounded px-3 py-2 text-sm" placeholder="如：第一章 长安日出"/></div>
+      <div><label class="text-sm font-label-md block mb-1">正文内容 *</label><textarea id="c_content" class="w-full border border-outline rounded px-3 py-2 text-sm h-32 font-script-mono" placeholder="粘贴章节正文…"></textarea></div>
+    </div>`;
+  document.getElementById('modal').classList.remove('hidden');
+}
+
+function closeModal(){document.getElementById('modal').classList.add('hidden');}
+
+async function submitModal(){
+  if(currentMode==='project'){
+    const name = document.getElementById('f_name').value.trim();
+    if(!name){toast('请填写项目名称','warning');return;}
+    const r = await fetch('/api/projects',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,source_title:document.getElementById('f_source').value||null,adaptation_type:document.getElementById('f_type').value,tone:document.getElementById('f_tone').value||null})});
+    const j = await r.json();
+    if(j.success){
+      currentProjectId = j.data.id;
+      history.pushState({},'','?project='+currentProjectId);
+      await loadProject(currentProjectId);
+      closeModal();
+    } else toast(j.error?.message||'创建失败','error');
+  } else if(currentMode==='chapter'){
+    const title = document.getElementById('c_title').value.trim();
+    const content = document.getElementById('c_content').value.trim();
+    if(!title||!content){toast('请填写标题和内容','warning');return;}
+    const chapters = await (await fetch('/api/projects/'+currentProjectId+'/chapters')).json();
+    const order = (chapters.data?.length||0)+1;
+    const r = await fetch('/api/projects/'+currentProjectId+'/chapters',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({title,content,order})});
+    const j = await r.json();
+    if(j.success){await loadOutline(currentProjectId);closeModal();toast('章节已添加','success');}
+    else toast(j.error?.message||'添加失败','error');
+  }
+}
+
+// ── 视觉设定面板 ───────────────────────────────────────────────
+async function openVisualPanel(){
+  if(!currentProjectId){ toast('请先打开项目','warning'); return; }
+  document.getElementById('visualModal').classList.remove('hidden');
+  const r = await fetch('/api/projects/'+currentProjectId+'/visual-bible');
+  const j = await r.json();
+  const content = document.getElementById('visualContent');
+  const badge = document.getElementById('vbStatusBadge');
+
+  if(!j.success || !j.data){
+    badge.classList.add('hidden');
+    content.innerHTML = `<div class="text-center text-on-surface-variant py-16">
+      <span class="material-symbols-outlined text-[48px] text-outline mb-4 block">palette</span>
+      <p class="font-body-md mb-2">视觉设定尚未生成</p>
+      <p class="text-sm text-on-surface-variant/70 mb-6">生成剧本后系统会自动链式生成视觉设定和配图 Prompt，也可以手动触发。</p>
+      <button onclick="triggerVisualBible();closeVisualPanel();" class="px-6 py-3 bg-primary text-on-primary rounded-full font-label-md flex items-center gap-2 mx-auto">
+        <span class="material-symbols-outlined text-[18px]">auto_awesome</span>生成视觉设定
+      </button></div>`;
+    return;
+  }
+
+  const vb = j.data.data || j.data;
+  badge.textContent = '已生成'; badge.classList.remove('hidden');
+
+  // Load prompts too
+  const pr = await fetch('/api/projects/'+currentProjectId+'/visual-prompts');
+  const pj = await pr.json();
+  const prompts = pj.success ? (pj.data?.scenes||[]) : [];
+
+  let html = '';
+
+  // Global style
+  const gs = vb.global_style||{};
+  html += `<div class="mb-8 p-5 bg-surface-container rounded-xl border border-outline-variant">
+    <h3 class="font-bold text-sm uppercase tracking-wider text-on-surface-variant mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">style</span>全局视觉风格</h3>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+      ${gs.art_style?`<div class="p-3 bg-surface rounded-lg border border-outline-variant/50"><div class="text-[11px] text-on-surface-variant mb-1">画风</div><div class="font-semibold text-sm">${gs.art_style}</div></div>`:''}
+      ${gs.era?`<div class="p-3 bg-surface rounded-lg border border-outline-variant/50"><div class="text-[11px] text-on-surface-variant mb-1">时代</div><div class="font-semibold text-sm">${gs.era}</div></div>`:''}
+      ${gs.palette?`<div class="p-3 bg-surface rounded-lg border border-outline-variant/50"><div class="text-[11px] text-on-surface-variant mb-1">色调</div><div class="font-semibold text-sm">${gs.palette}</div></div>`:''}
+      ${gs.rendering?`<div class="p-3 bg-surface rounded-lg border border-outline-variant/50"><div class="text-[11px] text-on-surface-variant mb-1">质感</div><div class="font-semibold text-sm">${gs.rendering}</div></div>`:''}
+    </div>
+    ${gs.prompt_zh?`<div class="text-[13px] text-on-surface-variant bg-surface p-3 rounded border border-outline-variant/50 font-script-mono mb-2">${gs.prompt_zh}</div>`:''}
+    ${gs.negative_prompt?`<div class="text-[12px] text-error/70 bg-error-container/20 p-2 rounded font-script-mono">❌ ${gs.negative_prompt}</div>`:''}
+  </div>`;
+
+  // Characters
+  const chars = vb.characters||[];
+  if(chars.length){
+    html += `<h3 class="font-bold text-sm uppercase tracking-wider text-on-surface-variant mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">group</span>角色视觉设定（${chars.length}）</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">`;
+    for(const c of chars){
+      const app = c.appearance||{};
+      const locked = c.locked;
+      html += `<div class="p-5 border ${locked?'border-tertiary-fixed-dim bg-tertiary-fixed/5':'border-outline-variant'} rounded-xl">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center font-bold text-on-primary-container">${(c.name||'?')[0]}</div>
+          <div><div class="font-bold">${c.name||''}</div><div class="text-[12px] text-on-surface-variant">${c.character_id||''}</div></div>
+          ${locked?`<span class="ml-auto px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed rounded font-label-md text-[11px] flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">lock</span>已锁定</span>`:''}
+        </div>
+        ${Object.entries(app).filter(([k,v])=>v).map(([k,v])=>`<div class="flex gap-2 text-[13px] mb-1"><span class="text-on-surface-variant w-16 flex-shrink-0">{{labels[k]||k}}</span><span>${Array.isArray(v)?v.join('、'):v}</span></div>`).join('').replace(/\{\{labels\[(\w+)\]\|\|\1\}\}/g, (m,k)=>({age:'年龄',gender:'性别',hair:'发型',eyes:'眼睛',build:'体型',outfit:'服饰',distinctive_features:'特征'}[k]||k))}
+        ${c.consistency_prompt?`<div class="mt-3 p-2 bg-surface-container rounded text-[12px] font-script-mono text-on-surface-variant border border-outline-variant/50 break-all">${c.consistency_prompt}</div>`:''}
+        ${c.negative_prompt?`<div class="mt-2 text-[12px] text-error/70 font-script-mono">❌ ${c.negative_prompt}</div>`:''}
+      </div>`;
+    }
+    html += '</div>';
+  }
+
+  // Prompts
+  if(prompts.length){
+    html += `<h3 class="font-bold text-sm uppercase tracking-wider text-on-surface-variant mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">image</span>配图 Prompt（${prompts.length} 场景）</h3>`;
+    for(const scene of prompts.slice(0,5)){
+      const cover = scene.scene_cover||{};
+      html += `<div class="mb-4 p-4 border border-outline-variant rounded-xl">
+        <div class="font-semibold mb-2 text-sm">${scene.scene_title||scene.scene_id}</div>
+        <div class="text-[13px] text-on-surface-variant mb-2"><span class="font-bold">封面：</span>${cover.prompt_zh||'—'}</div>
+        ${(scene.keyframes||[]).slice(0,2).map(kf=>`<div class="text-[12px] text-on-surface-variant/70 ml-4 mb-1">▸ ${kf.title||''} ${kf.prompt_zh||''}</div>`).join('')}
+        <button onclick="navigator.clipboard.writeText(${JSON.stringify(JSON.stringify({cover,keyframes:scene.keyframes||[]}))})" class="mt-2 text-[12px] text-primary hover:underline flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">content_copy</span>复制整场景 Prompt</button>
+      </div>`;
+    }
+    if(prompts.length>5) html += `<p class="text-sm text-on-surface-variant text-center">…共 ${prompts.length} 个场景，导出 Prompt 包获取全部</p>`;
+  } else if(chars.length){
+    html += `<div class="p-5 border border-outline-variant/50 rounded-xl text-center">
+      <p class="text-on-surface-variant mb-4 font-body-md">配图 Prompt 尚未生成</p>
+      <button onclick="triggerVisualPrompts();closeVisualPanel();" class="px-6 py-3 bg-tertiary text-on-tertiary rounded-full font-label-md flex items-center gap-2 mx-auto">
+        <span class="material-symbols-outlined text-[18px]">image</span>生成配图 Prompt
+      </button>
+    </div>`;
+  }
+
+  content.innerHTML = html;
+}
+
+function closeVisualPanel(){
+  document.getElementById('visualModal').classList.add('hidden');
+}
+
+init();
+</script>
+<!-- YAML 编辑器模态 -->
+<div id="yamlModal" class="hidden fixed inset-0 bg-black/60 z-[60] flex flex-col">
+  <div class="bg-surface flex flex-col h-full max-h-screen">
+    <!-- 编辑器头部 -->
+    <div class="flex items-center justify-between px-6 py-3 border-b border-outline-variant bg-surface-container-low flex-shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary">code</span>
+        <h2 class="font-headline-md text-headline-md">编辑 YAML</h2>
+        <span id="yamlDirtyBadge" class="hidden px-2 py-0.5 bg-primary-fixed text-on-primary-fixed rounded font-label-md text-xs">未保存</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="validateYaml()" class="px-4 py-2 border border-outline rounded font-label-md text-label-md hover:bg-surface-variant flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-[16px]">check_circle</span>校验</button>
+        <button onclick="saveYaml()" id="yamlSaveBtn" class="px-4 py-2 bg-primary text-on-primary rounded font-label-md text-label-md hover:bg-surface-tint flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-[16px]">save</span>保存</button>
+        <button onclick="closeYamlEditor()" class="p-2 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">close</span></button>
+      </div>
+    </div>
+    <!-- 校验结果条 -->
+    <div id="yamlValidationBar" class="hidden px-6 py-2 border-b border-outline-variant bg-surface-container text-sm flex-shrink-0"></div>
+    <!-- 编辑区 -->
+    <div class="flex-1 flex overflow-hidden">
+      <textarea id="yamlTextarea"
+        class="flex-1 p-6 font-script-mono text-script-mono text-on-surface bg-surface-container-lowest resize-none outline-none border-none focus:ring-0 leading-relaxed"
+        spellcheck="false"
+        placeholder="剧本 YAML 内容将显示在这里…"
+        oninput="onYamlChange()"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- 导出菜单模态 -->
+<div id="exportModal" class="hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+  <div class="bg-surface rounded-xl p-6 w-full max-w-sm shadow-xl">
+    <h2 class="font-headline-md text-headline-md mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-primary">download</span>导出剧本</h2>
+    <div class="space-y-3 mb-6">
+      <button onclick="doExport('yaml')" class="w-full flex items-center gap-4 p-4 border border-outline-variant rounded-xl hover:bg-surface-container-high transition-colors text-left">
+        <span class="material-symbols-outlined text-primary text-[24px]">code</span>
+        <div><div class="font-label-md text-label-md font-bold">YAML 格式</div><div class="font-body-md text-[13px] text-on-surface-variant">结构化剧本，可用于程序处理</div></div>
+      </button>
+      <button onclick="doExport('markdown')" class="w-full flex items-center gap-4 p-4 border border-outline-variant rounded-xl hover:bg-surface-container-high transition-colors text-left">
+        <span class="material-symbols-outlined text-secondary text-[24px]">article</span>
+        <div><div class="font-label-md text-label-md font-bold">Markdown 格式</div><div class="font-body-md text-[13px] text-on-surface-variant">可读性强的剧本文档</div></div>
+      </button>
+      <button onclick="doExport('prompts')" class="w-full flex items-center gap-4 p-4 border border-outline-variant rounded-xl hover:bg-surface-container-high transition-colors text-left">
+        <span class="material-symbols-outlined text-tertiary text-[24px]">image</span>
+        <div><div class="font-label-md text-label-md font-bold">配图 Prompt 包</div><div class="font-body-md text-[13px] text-on-surface-variant">全部场景的 AI 生图 Prompt</div></div>
+      </button>
+    </div>
+    <button onclick="closeExportMenu()" class="w-full px-4 py-2 border border-outline rounded-full font-label-md text-label-md hover:bg-surface-variant">取消</button>
+  </div>
+</div>
+
+<!-- 视觉设定模态 -->
+<div id="visualModal" class="hidden fixed inset-0 bg-black/60 z-[60] flex flex-col">
+  <div class="bg-surface flex flex-col h-full max-h-screen">
+    <div class="flex items-center justify-between px-6 py-3 border-b border-outline-variant bg-surface-container-low flex-shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary">palette</span>
+        <h2 class="font-headline-md text-headline-md">视觉设定 &amp; 配图 Prompt</h2>
+        <span id="vbStatusBadge" class="hidden px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed rounded font-label-md text-xs"></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="triggerVisualBible();closeVisualPanel();" class="px-4 py-2 border border-outline rounded font-label-md text-label-md hover:bg-surface-variant text-sm flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">refresh</span>重新生成</button>
+        <button onclick="closeVisualPanel()" class="p-2 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">close</span></button>
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto p-6" id="visualContent">
+      <div class="text-center text-on-surface-variant py-16">
+        <span class="material-symbols-outlined text-[48px] text-outline mb-4 block">palette</span>
+        <p class="font-body-md mb-2">视觉设定尚未生成</p>
+        <p class="text-sm text-on-surface-variant/70 mb-6">生成剧本后系统会自动链式生成视觉设定和配图 Prompt，也可以手动触发。</p>
+        <button onclick="triggerVisualBible();closeVisualPanel();" class="px-6 py-3 bg-primary text-on-primary rounded-full font-label-md flex items-center gap-2 mx-auto"><span class="material-symbols-outlined text-[18px]">auto_awesome</span>生成视觉设定</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

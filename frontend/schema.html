@@ -1,0 +1,196 @@
+<!DOCTYPE html><html class="light" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Novel2Script AI - YAML 模板</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237e5700'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20' font-family='serif' fill='%23ffdeac'%3E剧%3C/text%3E%3C/svg%3E"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary":"#5e5e5b","tertiary":"#3f6833","on-secondary-container":"#63635f","on-error-container":"#93000a","on-background":"#1c1b1b","primary-container":"#d9a036","on-secondary":"#ffffff","on-error":"#ffffff","background":"#fcf9f8","on-primary-fixed-variant":"#5f4100","secondary-fixed-dim":"#c8c6c2","on-tertiary-fixed":"#022100","surface-variant":"#e5e2e1","surface-container":"#f0eded","secondary-fixed":"#e4e2dd","tertiary-fixed-dim":"#a4d393","on-primary":"#ffffff","outline":"#827564","on-primary-container":"#553900","error":"#ba1a1a","on-tertiary":"#ffffff","primary-fixed-dim":"#f9bc50","surface-container-low":"#f6f3f2","tertiary-fixed":"#c0f0ad","surface":"#fcf9f8","surface-container-highest":"#e5e2e1","surface-tint":"#7e5700","on-secondary-fixed-variant":"#474744","surface-container-high":"#eae7e7","inverse-primary":"#f9bc50","on-surface-variant":"#504536","outline-variant":"#d4c4b0","inverse-on-surface":"#f3f0ef","primary-fixed":"#ffdeac","secondary-container":"#e1dfdb","surface-bright":"#fcf9f8","surface-container-lowest":"#ffffff","on-tertiary-container":"#204716","primary":"#7e5700","on-primary-fixed":"#281900","on-tertiary-fixed-variant":"#28501e","surface-dim":"#dcd9d9","on-surface":"#1c1b1b","error-container":"#ffdad6","tertiary-container":"#89b678","on-secondary-fixed":"#1b1c19","inverse-surface":"#313030"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"24px","margin-desktop":"64px","unit":"8px","margin-mobile":"20px","section-gap":"80px","container-max-width":"1280px"},"fontFamily":{"headline-md":["Literata"],"headline-lg":["Literata"],"body-md":["Hanken Grotesk"],"display-lg":["Literata"],"headline-lg-mobile":["Literata"],"script-mono":["Courier Prime"],"label-md":["Hanken Grotesk"],"body-lg":["Hanken Grotesk"]},"fontSize":{"headline-md":["24px",{"lineHeight":"32px","fontWeight":"500"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}],"body-md":["16px",{"lineHeight":"26px","fontWeight":"400"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","fontWeight":"600"}],"script-mono":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-md":["14px",{"lineHeight":"20px","letterSpacing":"0.05em","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"30px","fontWeight":"400"}]}}}}</script>
+<style>.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}</style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex">
+
+<!-- 侧边导航 -->
+<aside class="hidden md:flex h-screen w-64 flex-col border-r border-outline-variant bg-surface fixed left-0 top-0 overflow-y-auto z-40">
+  <div class="p-6 border-b border-outline-variant">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline-md font-bold">剧</div>
+      <div><h1 class="font-headline-md text-headline-md font-bold text-primary">Novel2Script AI</h1><p class="font-label-md text-label-md text-on-surface-variant">专业剧本创作</p></div>
+    </div>
+    <button onclick="location.href='/'" class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary py-3 px-4 rounded-full hover:bg-primary/90 transition-colors font-label-md text-label-md"><span class="material-symbols-outlined">add</span>新建项目</button>
+  </div>
+  <nav class="flex-1 py-6 px-4 space-y-1">
+    <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="/"><span class="material-symbols-outlined">folder_copy</span><span class="font-label-md text-label-md">我的项目</span></a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">psychology</span><span class="font-label-md text-label-md">AI 分析</span></a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="/workspace.html"><span class="material-symbols-outlined">movie_edit</span><span class="font-label-md text-label-md">剧本工作台</span></a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">palette</span><span class="font-label-md text-label-md">视觉设定</span></a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">settings</span><span class="font-label-md text-label-md">设置</span></a>
+  </nav>
+  <div class="p-4 border-t border-outline-variant space-y-1">
+    <a class="flex items-center gap-3 px-4 py-2 rounded-lg text-primary font-bold bg-primary-container/10 border-r-4 border-primary" href="/schema.html"><span class="material-symbols-outlined icon-fill">schema</span><span class="font-label-md text-label-md">YAML 模板</span></a>
+    <a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined">help</span><span class="font-label-md text-label-md">帮助</span></a>
+  </div>
+</aside>
+
+<!-- 主内容 -->
+<main class="flex-1 ml-0 md:ml-64 w-full">
+  <header class="w-full h-16 sticky top-0 z-50 bg-surface/90 backdrop-blur-md shadow-sm hidden md:flex justify-between items-center px-gutter border-b border-outline-variant">
+    <div class="flex items-center gap-4">
+      <span class="material-symbols-outlined text-primary">schema</span>
+      <h2 class="font-headline-md text-headline-md text-on-background">剧本 YAML 模板</h2>
+    </div>
+    <div class="flex items-center gap-3">
+      <button id="copyBtn" onclick="copyYaml()" class="px-4 py-2 border border-outline text-on-surface rounded font-label-md text-label-md hover:bg-surface-variant flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-[16px]">content_copy</span>复制 YAML</button>
+      <button onclick="downloadYaml()" class="px-4 py-2 bg-primary text-on-primary rounded font-label-md text-label-md hover:bg-surface-tint flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-[16px]">download</span>下载示例</button>
+    </div>
+  </header>
+
+  <div class="p-gutter md:p-margin-desktop max-w-container-max-width mx-auto">
+    <!-- 说明区 -->
+    <div class="mb-8 p-6 bg-primary-fixed/20 border border-primary-container/40 rounded-xl">
+      <div class="flex items-start gap-4">
+        <span class="material-symbols-outlined text-primary text-[28px] flex-shrink-0 mt-0.5">info</span>
+        <div>
+          <h3 class="font-headline-md text-headline-md text-on-background mb-2">什么是剧本 YAML？</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-3">Novel2Script 输出的剧本使用结构化的 YAML 格式，包含元数据、角色登记表、人物关系、视觉设定、幕/场景/对白/动作，以及 AI 生图 Prompt。以下是一份完整的真实示例——这正是你输入小说后系统会生成的格式。</p>
+          <div class="flex flex-wrap gap-4 text-sm font-body-md">
+            <span class="flex items-center gap-1.5 text-tertiary"><span class="material-symbols-outlined text-[16px]">check_circle</span>结构化，可程序处理</span>
+            <span class="flex items-center gap-1.5 text-tertiary"><span class="material-symbols-outlined text-[16px]">check_circle</span>人类可读，可直接手工编辑</span>
+            <span class="flex items-center gap-1.5 text-tertiary"><span class="material-symbols-outlined text-[16px]">check_circle</span>包含 AI 生图 Prompt</span>
+            <span class="flex items-center gap-1.5 text-tertiary"><span class="material-symbols-outlined text-[16px]">check_circle</span>格式固定，可机器校验</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schema 字段导航 -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8" id="sectionNav"></div>
+
+    <!-- YAML 显示区 -->
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-3 bg-surface-container-low border-b border-outline-variant">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-error/60"></span>
+          <span class="w-3 h-3 rounded-full bg-primary-fixed-dim/80"></span>
+          <span class="w-3 h-3 rounded-full bg-tertiary/60"></span>
+          <span class="font-script-mono text-script-mono text-on-surface-variant ml-2 text-sm">example-script.yaml</span>
+        </div>
+        <span id="yamlStatus" class="font-label-md text-[12px] text-on-surface-variant">加载中…</span>
+      </div>
+      <pre id="yamlDisplay" class="p-6 font-script-mono text-script-mono text-on-surface text-sm leading-relaxed overflow-x-auto whitespace-pre"><span class="text-on-surface-variant/50">正在加载示例 YAML…</span></pre>
+    </div>
+
+    <!-- Schema 字段说明 -->
+    <div class="mt-12 mb-8">
+      <h2 class="font-headline-lg text-headline-lg text-on-background mb-2">字段说明</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant mb-8">以下是 YAML 中每个顶层节点的说明及设计原因。完整的 Schema 设计文档见 <code class="bg-surface-container px-1.5 py-0.5 rounded font-script-mono text-sm">docs/YAML_SCHEMA.md</code>。</p>
+      <div id="schemaFields" class="space-y-6"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const SECTION_DESCS = {
+  schema_version: { label: 'schema_version', icon: 'tag', desc: 'Schema 版本号，用于向后兼容。工具升级时识别旧格式。', color: 'bg-surface-container text-on-surface-variant' },
+  metadata: { label: 'metadata', icon: 'badge', desc: '剧本的"身份证"：标题、语言、题材、一句话故事。与正文分离，便于导出命名和检索。', color: 'bg-primary-fixed/20 text-on-primary-fixed' },
+  source: { label: 'source', icon: 'book', desc: '原作信息：原著名、作者、章节数（≥3）。保留改编溯源，满足题目硬性要求。', color: 'bg-secondary-container text-on-secondary-container' },
+  adaptation: { label: 'adaptation', icon: 'movie', desc: '改编目标：电影/剧集/短剧/舞台剧、集数、时长、语气风格。影响 AI 生成的叙事结构策略。', color: 'bg-surface-container text-on-surface-variant' },
+  characters: { label: 'characters', icon: 'group', desc: '角色登记表（单一事实来源）。所有引用均指向这里的 ID，保证名称一致性，防止"幽灵角色"。', color: 'bg-primary-fixed/20 text-on-primary-fixed' },
+  relationships: { label: 'relationships', icon: 'hub', desc: '人物关系网络，用 ID 而非名字引用，避免同名异人歧义。支持有向/双向关系。', color: 'bg-secondary-container text-on-secondary-container' },
+  visual_bible: { label: 'visual_bible', icon: 'palette', desc: '视觉设定（扩展亮点）：全局风格 + 角色外貌 + 地点。视觉锚点(visual_anchor)和一致性 Prompt 是 AI 生图人物不漂移的核心机制。', color: 'bg-tertiary-fixed/30 text-on-tertiary-fixed' },
+  acts: { label: 'acts', icon: 'layers', desc: '剧本主体。幕(act)→场景(scene)→动作行(action)/对白(dialogue)/冲突(conflict)/配图Prompt(visual_prompts)，对应标准剧本格式。', color: 'bg-primary-fixed/20 text-on-primary-fixed' },
+  quality_report: { label: 'quality_report', icon: 'analytics', desc: 'AI 质量评估报告：整体评分、问题列表、场景级三维度评分（节奏/人物声音/视觉潜力）。辅助信息，不影响正文。', color: 'bg-surface-container text-on-surface-variant' },
+  validation: { label: 'validation', icon: 'verified', desc: '校验快照：是否通过结构校验、校验时间、问题列表。任何工具无需重新校验即可知道文件状态。', color: 'bg-tertiary-fixed/30 text-on-tertiary-fixed' },
+};
+
+let _yamlText = '';
+
+async function loadExample(){
+  try{
+    const r = await fetch('/api/schema/example?type=yaml');
+    const j = await r.json();
+    if(!j.success){ document.getElementById('yamlStatus').textContent = '加载失败'; return; }
+    _yamlText = j.data.yaml||'';
+    renderYaml(_yamlText);
+    renderSections(_yamlText);
+    renderSchemaFields();
+    document.getElementById('yamlStatus').textContent = `${_yamlText.split('\n').length} 行`;
+  }catch(e){
+    document.getElementById('yamlDisplay').textContent = '加载失败，请刷新页面重试';
+    document.getElementById('yamlStatus').textContent = '错误';
+  }
+}
+
+function renderYaml(text){
+  const display = document.getElementById('yamlDisplay');
+  // Simple syntax highlighting for YAML
+  const highlighted = text
+    .split('\n')
+    .map(line => {
+      const escaped = line.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      // Comments
+      if(/^\s*#/.test(line)) return `<span style="color:#827564;font-style:italic">${escaped}</span>`;
+      // Keys
+      return escaped.replace(/^(\s*)([a-zA-Z_][a-zA-Z0-9_]*)(\s*:)/g,
+        '$1<span style="color:#553900;font-weight:600">$2</span>$3');
+    })
+    .join('\n');
+  display.innerHTML = highlighted;
+}
+
+function renderSections(yaml){
+  const topKeys = Object.keys(SECTION_DESCS);
+  const nav = document.getElementById('sectionNav');
+  nav.innerHTML = topKeys.map(k => {
+    const s = SECTION_DESCS[k];
+    return `<button onclick="scrollToSection('${k}')" class="flex items-center gap-2 p-3 ${s.color} rounded-lg border border-outline-variant/50 hover:opacity-80 transition-opacity text-left">
+      <span class="material-symbols-outlined text-[18px]">${s.icon}</span>
+      <span class="font-label-md text-[13px] font-bold">${s.label}</span>
+    </button>`;
+  }).join('');
+}
+
+function renderSchemaFields(){
+  const container = document.getElementById('schemaFields');
+  container.innerHTML = Object.entries(SECTION_DESCS).map(([key, s]) => `
+    <div id="section-${key}" class="p-5 border border-outline-variant rounded-xl">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="material-symbols-outlined text-primary text-[20px]">${s.icon}</span>
+        <code class="font-script-mono text-[15px] font-bold text-on-surface">${key}</code>
+        <span class="px-2 py-0.5 ${s.color} rounded font-label-md text-[11px]">${s.label}</span>
+      </div>
+      <p class="font-body-md text-body-md text-on-surface-variant">${s.desc}</p>
+    </div>`).join('');
+}
+
+function scrollToSection(key){
+  // Find the line in YAML that starts this key and scroll the pre to that area
+  const lines = _yamlText.split('\n');
+  const lineIdx = lines.findIndex(l => l.startsWith(key+':') || l.startsWith(key+' '));
+  if(lineIdx >= 0){
+    const pre = document.getElementById('yamlDisplay');
+    const lineHeight = 24; // approx px
+    pre.parentElement.scrollTop = lineIdx * lineHeight;
+  }
+  document.getElementById('section-'+key)?.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+async function copyYaml(){
+  if(!_yamlText){ return; }
+  try{
+    await navigator.clipboard.writeText(_yamlText);
+    const btn = document.getElementById('copyBtn');
+    btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span>已复制';
+    setTimeout(()=>{ btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">content_copy</span>复制 YAML'; }, 2000);
+  }catch(e){ alert('复制失败，请手动选择文本复制'); }
+}
+
+function downloadYaml(){
+  if(!_yamlText) return;
+  const a = document.createElement('a');
+  a.href = 'data:text/yaml;charset=utf-8,'+encodeURIComponent(_yamlText);
+  a.download = 'novel2script-example.yaml';
+  a.click();
+}
+
+loadExample();
+</script>
+</body></html>
